@@ -6,6 +6,11 @@ export default function createShip(length, isPlacedHorizontally) {
   function isSunk() {
     return hitpoints > 0 ? false : true;
   }
-  
-  return { hit, isSunk, isPlacedHorizontally, length};
+  function getIsPlacedHorizontally() {
+    return isPlacedHorizontally;
+  }
+  function getLength() {
+    return length;
+  }
+  return { hit, isSunk, getIsPlacedHorizontally, getLength };
 }
