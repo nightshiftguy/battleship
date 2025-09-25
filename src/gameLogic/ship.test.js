@@ -12,7 +12,7 @@ test("destroying ship", () => {
   expect(ship1.isSunk()).toBe(true);
 });
 
-test("ship orientation",()=>{
+test("ship orientation", () => {
   let ship = createShip(2, true);
-  expect(ship.isPlacedHorizontally).toBe(true);
-})
+  expect(ship.getIsPlacedHorizontally()).toBe(true);
+});

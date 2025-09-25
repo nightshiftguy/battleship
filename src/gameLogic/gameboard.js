@@ -20,18 +20,13 @@ export default function createGameboard(size = 10) {
     if (!gameboard[x][y]) {
       gameboard[x][y] = true;
       for (let shipInfo of ships) {
-        let shipCoordinates = [];
-        for (let i = 0; i < shipInfo.ship.length; i++) {
-          if (shipInfo.ship.isPlacedHorizontally) {
-            shipCoordinates.push({ x: shipInfo.x + i, y: shipInfo.y });
-          } else {
-            shipCoordinates.push({ x: shipInfo.x, y: shipInfo.y + i });
-          }
-        }
+        let shipCoordinates = shipInfo.ship.calculateCoordinates(
+          shipInfo.x,
+          shipInfo.y,
+        );
         for (let shipCoordinate of shipCoordinates) {
           if (shipCoordinate.x === x && shipCoordinate.y === y) {
             shipInfo.ship.hit();
-            console.log("hit");
           }
         }
       }
@@ -40,7 +35,6 @@ export default function createGameboard(size = 10) {
 
   function areAllShipsSunk() {
     for (let shipInfo of ships) {
-      console.log(shipInfo.ship.isSunk());
       if (!shipInfo.ship.isSunk()) {
         return false;
       }

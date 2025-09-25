@@ -12,5 +12,22 @@ export default function createShip(length, isPlacedHorizontally) {
   function getLength() {
     return length;
   }
-  return { hit, isSunk, getIsPlacedHorizontally, getLength };
+  function calculateCoordinates(x, y) {
+    let coordinates = [];
+    for (let i = 0; i < length; i++) {
+      if (isPlacedHorizontally) {
+        coordinates.push({ x: x + i, y });
+      } else {
+        coordinates.push({ x, y: y + i });
+      }
+    }
+    return coordinates;
+  }
+  return {
+    hit,
+    isSunk,
+    getIsPlacedHorizontally,
+    getLength,
+    calculateCoordinates,
+  };
 }
