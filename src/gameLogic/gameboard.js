@@ -41,5 +41,25 @@ export default function createGameboard(size = 10) {
     }
     return true;
   }
-  return { placeShip, retrieveAttack, areAllShipsSunk };
+
+  function getSize() {
+    return size;
+  }
+
+  function getShipInfo() {
+    return ships;
+  }
+
+  function getHitSquaresMap() {
+    return gameboard;
+  }
+
+  return {
+    placeShip,
+    retrieveAttack,
+    areAllShipsSunk,
+    getSize,
+    getShipInfo,
+    getHitSquaresMap,
+  };
 }
