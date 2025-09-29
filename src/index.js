@@ -1,6 +1,4 @@
 import "./styles.css";
+import createDOMController from "./DOMController";
 
-const container = document.querySelector(".container");
-const text = document.createElement("p");
-text.textContent = "Hello World!";
-container.appendChild(text);
+createDOMController(10);

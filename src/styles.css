@@ -2,3 +2,20 @@ body {
   background-color: black;
   color: white;
 }
+
+.gameboard {
+  width: 35vw;
+  height: 35vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+}
+
+.square {
+  box-sizing: border-box;
+  border: 1px solid white;
+}
+
+.square.ship-square{
+  background-color: blue;
+}
