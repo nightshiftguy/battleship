@@ -1,7 +1,6 @@
 import createGameboard from "./gameboard";
 import createShip from "./ship";
 import {
-  areCoordinatesTheSame,
   isCoordinateInSet,
   findNearestCoordinates,
   isCoordinateOnGameboard,
