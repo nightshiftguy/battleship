@@ -1,5 +1,11 @@
 import createGameboard from "./gameboard";
 import createShip from "./ship";
+import {
+  areCoordinatesTheSame,
+  isCoordinateInSet,
+  findNearestCoordinates,
+  isCoordinateOnGameboard,
+} from "./coordinateCalculator";
 
 function createPlayer() {
   let gameboard = createGameboard();
@@ -27,26 +33,16 @@ function createPlayer() {
     let squaresNearShip = [];
 
     for (let shipCoordinate of shipCoordinates) {
-      let topLeftSquare = { x: shipCoordinate.x - 1, y: shipCoordinate.y - 1 };
-      for (let i = topLeftSquare.x; i < topLeftSquare.x + 3; i++) {
-        for (let j = topLeftSquare.y; j < topLeftSquare.y + 3; j++) {
-          let currentSquare = { x: i, y: j };
-          if (
-            i >= 0 &&
-            i < gameboard.getSize() &&
-            j >= 0 &&
-            j < gameboard.getSize()
-          ) {
-            let isSquareFree = true;
-            for (let coordinate of [...squaresNearShip, ...shipCoordinates])
-              if (coordinate.x === i && coordinate.y === j)
-                isSquareFree = false;
-            if (isSquareFree) {
-              squaresNearShip.push(currentSquare);
-            }
-          }
-        }
-      }
+      let nearestCoordinates = findNearestCoordinates(shipCoordinate);
+      nearestCoordinates
+        .filter(
+          (coordinate) =>
+            !isCoordinateInSet(coordinate, [
+              ...squaresNearShip,
+              ...shipCoordinates,
+            ]) && isCoordinateOnGameboard(coordinate, gameboard.getSize()),
+        )
+        .forEach((coordinate) => squaresNearShip.push(coordinate));
     }
     return squaresNearShip;
   }
@@ -61,13 +57,8 @@ function createPlayer() {
         let shipObject = createShip(length, isPlacedHorizontally);
         shipCoordinates = shipObject.calculateCoordinates(x, y);
         for (let shipCoordinate of shipCoordinates) {
-          for (let reservedSquare of reservedSquares) {
-            if (
-              shipCoordinate.x === reservedSquare.x &&
-              shipCoordinate.y === reservedSquare.y
-            )
-              isShipPlacementOk = false;
-          }
+          if (isCoordinateInSet(shipCoordinate, reservedSquares))
+            isShipPlacementOk = false;
         }
       } while (!isShipPlacementOk);
 
