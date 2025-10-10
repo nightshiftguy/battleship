@@ -1,5 +1,6 @@
+import { isCoordinateInSet } from "../gameLogic/coordinateCalculator";
+
 export default function createUIGameboard(size, id, isVisible) {
-  let isActive = false;
   let gameboardDiv = document.createElement("div");
 
   function createGameboardDiv() {
@@ -8,8 +9,8 @@ export default function createUIGameboard(size, id, isVisible) {
     for (let i = 0; i < size; i++) {
       for (let j = 0; j < size; j++) {
         let square = document.createElement("div");
-        square.setAttribute("x", i);
-        square.setAttribute("y", j);
+        square.setAttribute("data-x", i);
+        square.setAttribute("data-y", j);
         square.setAttribute("class", "square");
         gameboardDiv.appendChild(square);
       }
@@ -18,24 +19,27 @@ export default function createUIGameboard(size, id, isVisible) {
   }
 
   function updateGameboard(ships, hitSquaresMap, size) {
+    let shipCoordinates = [];
+    ships.forEach((shipInfo) => {
+      shipCoordinates.push(
+        ...shipInfo.ship.calculateCoordinates(shipInfo.x, shipInfo.y),
+      );
+    });
     if (isVisible) {
-      ships.forEach((shipInfo) => {
-        let shipCoordinates = shipInfo.ship.calculateCoordinates(
-          shipInfo.x,
-          shipInfo.y,
+      for (let shipCoordinate of shipCoordinates) {
+        let square = document.querySelector(
+          `#${id} [data-x='${shipCoordinate.x}'][data-y='${shipCoordinate.y}']`
         );
-        for (let shipCoordinate of shipCoordinates) {
-          let square = document.querySelector(
-            `#${id} [x='${shipCoordinate.x}'][y='${shipCoordinate.y}']`,
-          );
-          square.classList.add("ship-square");
-        }
-      });
+        square.classList.add("ship-square");
+      }
     }
 
     for (let i = 0; i < size; i++) {
       for (let j = 0; j < size; j++) {
-        let square = document.querySelector(`#${id} [x='${i}'][y='${j}']`);
+        let square = document.querySelector(`#${id} [data-x='${i}'][data-y='${j}']`);
+        if (!isVisible && isCoordinateInSet({ x: i, y: j }, shipCoordinates) && hitSquaresMap[i][j]) {
+          square.classList.add("ship-square");
+        }
         if (hitSquaresMap[i][j]) {
           square.classList.add("hit-square");
         } else {
@@ -45,28 +49,18 @@ export default function createUIGameboard(size, id, isVisible) {
     }
   }
 
-  function switchActivity() {
-    isActive = !isActive;
-  }
-
   function switchVisibility() {
     isVisible = !isVisible;
   }
 
-  function waitForClick() {
-    return new Promise((resolve) => {
-      gameboardDiv.addEventListener("click", function handler(event) {
-        gameboardDiv.removeEventListener("click", handler);
-        resolve(event);
-      });
-    });
+  function clickListener(handler) {
+      gameboardDiv.addEventListener("click", handler)
   }
 
   return {
     createGameboardDiv,
     updateGameboard,
-    switchActivity,
     switchVisibility,
-    waitForClick,
+    clickListener,
   };
 }

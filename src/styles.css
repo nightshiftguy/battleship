@@ -13,9 +13,23 @@ body {
 
 .square {
   box-sizing: border-box;
+  border-collapse: collapse;
   border: 1px solid white;
 }
 
-.square.ship-square{
+.ship-square{
   background-color: blue;
+}
+
+.container{
+  display:flex;
+  justify-content: space-around;
+}
+
+.hit-square{
+  background-color: red;
+}
+
+.hit-square.ship-square{
+  background-color: blueviolet;
 }

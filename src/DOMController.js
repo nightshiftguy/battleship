@@ -2,22 +2,79 @@ import createUIGameboard from "./DOM/gameboardUI";
 import { createComputerPlayer, createHumanPlayer } from "./gameLogic/player";
 
 export default function createDOMController(gameboardSize) {
-  const container = document.querySelector(".container")
+  const container = document.querySelector(".container");
 
-  let computerGameboardUI = createUIGameboard(gameboardSize, "computer-gameboard");
-  container.appendChild(computerGameboardUI.createGameboardDiv())
-  let computerPlayer = createComputerPlayer(gameboardSize);
   let humanPlayer = createHumanPlayer(gameboardSize);
+  let humanGameboardUI = createUIGameboard(
+    gameboardSize,
+    "human-gameboard",
+    true,
+  );
+  container.appendChild(humanGameboardUI.createGameboardDiv());
 
-  let shipsLengths = [1, 1, 2, 2, 3, 3,4];
+  let computerPlayer = createComputerPlayer(gameboardSize);
+  let computerGameboardUI = createUIGameboard(
+    gameboardSize,
+    "computer-gameboard",
+    true,
+  );
+  container.appendChild(computerGameboardUI.createGameboardDiv());
+
+  let shipsLengths = [1, 1, 2, 2, 3, 3, 4];
+  let whosTurn, winner;
 
   function startGame() {
+    whosTurn = "human";
+
+    humanPlayer.randomizeShipsPlacement(shipsLengths);
+    humanGameboardUI.updateGameboard(
+      humanPlayer.gameboard.getShipInfo(),
+      humanPlayer.gameboard.getHitSquaresMap(),
+      gameboardSize,
+    );
+
     computerPlayer.randomizeShipsPlacement(shipsLengths);
     computerGameboardUI.updateGameboard(
       computerPlayer.gameboard.getShipInfo(),
       computerPlayer.gameboard.getHitSquaresMap(),
       gameboardSize,
     );
+  }
+
+  function validateAttack(coordinate, gameboard) {
+    if (isNaN(coordinate.x) || isNaN(coordinate.y)) return;
+    let hitSquaresMap = gameboard.getHitSquaresMap();
+    return !hitSquaresMap[coordinate.x][coordinate.y];
+  }
+
+  computerGameboardUI.clickListener(attackComputerBoard);
+
+  function attackComputerBoard(event) {
+    if (whosTurn !== "human") return;
+
+    let attackCoordinate = {
+      x: parseInt(event.target.dataset.x),
+      y: parseInt(event.target.dataset.y),
+    };
+
+    if (!validateAttack(attackCoordinate, computerPlayer.gameboard)) return;
+
+    computerPlayer.gameboard.retrieveAttack(
+      attackCoordinate.x,
+      attackCoordinate.y,
+    );
+
+    computerGameboardUI.updateGameboard(
+      computerPlayer.gameboard.getShipInfo(),
+      computerPlayer.gameboard.getHitSquaresMap(),
+      gameboardSize,
+    );
+
+    if (computerPlayer.gameboard.areAllShipsSunk()) {
+      winner = whosTurn;
+      console.log("winner: " + winner);
+      whosTurn = null;
+    }
   }
 
   startGame();
