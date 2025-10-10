@@ -77,7 +77,25 @@ function createPlayer() {
 
 function createComputerPlayer() {
   const { gameboard, randomizeShipsPlacement } = createPlayer();
-  return { gameboard, randomizeShipsPlacement };
+
+  function attackRandomShip(hitSquaresMap) {
+    let coordinate = { x: null, y: null };
+    let freeCoordinates = [];
+
+    for (let i = 0; i < gameboard.getSize(); i++) {
+      for (let j = 0; j < gameboard.getSize(); j++) {
+        if (hitSquaresMap[i][j] === false) {
+          freeCoordinates.push({ x: i, y: j });
+        }
+      }
+    }
+
+    coordinate =
+      freeCoordinates[Math.round(Math.random() * (freeCoordinates.length - 1))];
+
+    return coordinate;
+  }
+  return { gameboard, randomizeShipsPlacement, attackRandomShip };
 }
 
 function createHumanPlayer() {

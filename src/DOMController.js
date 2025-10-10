@@ -49,6 +49,29 @@ export default function createDOMController(gameboardSize) {
 
   computerGameboardUI.clickListener(attackComputerBoard);
 
+  function attackHumanBoard(attackCoordinate) {
+    if (whosTurn !== "computer") return;
+
+    humanPlayer.gameboard.retrieveAttack(
+      attackCoordinate.x,
+      attackCoordinate.y,
+    );
+
+    humanGameboardUI.updateGameboard(
+      humanPlayer.gameboard.getShipInfo(),
+      humanPlayer.gameboard.getHitSquaresMap(),
+      gameboardSize,
+    );
+
+    if (humanPlayer.gameboard.areAllShipsSunk()) {
+      winner = whosTurn;
+      console.log("winner: " + winner);
+      whosTurn = null;
+    } else {
+      whosTurn = "human";
+    }
+  }
+
   function attackComputerBoard(event) {
     if (whosTurn !== "human") return;
 
@@ -74,6 +97,13 @@ export default function createDOMController(gameboardSize) {
       winner = whosTurn;
       console.log("winner: " + winner);
       whosTurn = null;
+    } else {
+      whosTurn = "computer";
+      attackHumanBoard(
+        computerPlayer.attackRandomShip(
+          humanPlayer.gameboard.getHitSquaresMap(),
+        ),
+      );
     }
   }
 
