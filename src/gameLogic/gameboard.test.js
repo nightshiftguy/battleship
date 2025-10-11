@@ -41,3 +41,13 @@ test("destroying all ships", () => {
 
   expect(gameboard2.areAllShipsSunk()).toBe(true);
 });
+
+test("resetting", () => {
+  let gameboard2 = createGameboard();
+  gameboard2.placeShip(1, 3, 3, true);
+  gameboard2.placeShip(4, 4, 2, false);
+  gameboard2.reset()
+
+  expect(gameboard2.getShipInfo()).toStrictEqual([]);
+  expect(gameboard2.getHitSquaresMap()[1][3]).toBe(false);
+});

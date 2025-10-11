@@ -54,6 +54,18 @@ export default function createGameboard(size = 10) {
     return gameboard;
   }
 
+  function reset() {
+    gameboard = [];
+    for (let i = 0; i < size; i++) {
+      let row = [];
+      for (let j = 0; j < size; j++) {
+        row.push(false);
+      }
+      gameboard.push(row);
+    }
+
+    ships = [];
+  }
   return {
     placeShip,
     retrieveAttack,
@@ -61,5 +73,6 @@ export default function createGameboard(size = 10) {
     getSize,
     getShipInfo,
     getHitSquaresMap,
+    reset
   };
 }
