@@ -22,10 +22,14 @@ export default function createDOMController(gameboardSize) {
 
   let shipsLengths = [1, 1, 2, 2, 3, 3, 4];
   let whosTurn, winner;
-
+  
   function startGame() {
     whosTurn = "human";
-
+    
+    humanPlayer.gameboard.reset();
+    computerPlayer.gameboard.reset();
+    console.log(humanPlayer.gameboard.getShipInfo())
+    
     humanPlayer.randomizeShipsPlacement(shipsLengths);
     humanGameboardUI.updateGameboard(
       humanPlayer.gameboard.getShipInfo(),
@@ -67,6 +71,7 @@ export default function createDOMController(gameboardSize) {
       winner = whosTurn;
       console.log("winner: " + winner);
       whosTurn = null;
+      startGame();
     } else {
       whosTurn = "human";
     }
@@ -97,6 +102,7 @@ export default function createDOMController(gameboardSize) {
       winner = whosTurn;
       console.log("winner: " + winner);
       whosTurn = null;
+      startGame();
     } else {
       whosTurn = "computer";
       attackHumanBoard(
