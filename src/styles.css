@@ -17,19 +17,23 @@ body {
   border: 1px solid white;
 }
 
-.ship-square{
+.ship-square {
   background-color: blue;
 }
 
-.container{
-  display:flex;
+.container {
+  display: flex;
   justify-content: space-around;
 }
 
-.hit-square{
+.hit-square {
   background-color: red;
 }
 
-.hit-square.ship-square{
+.hit-square.ship-square {
   background-color: blueviolet;
+}
+
+.end-game-dialog {
+  display: none;
 }

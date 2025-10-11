@@ -1,8 +1,13 @@
+import createEndGameDialog from "./DOM/endGameDialog";
 import createUIGameboard from "./DOM/gameboardUI";
 import { createComputerPlayer, createHumanPlayer } from "./gameLogic/player";
 
 export default function createDOMController(gameboardSize) {
   const container = document.querySelector(".container");
+
+  const endGameDialog = createEndGameDialog();
+  endGameDialog.clickListener(startGame)
+  container.appendChild(endGameDialog.getDialog());
 
   let humanPlayer = createHumanPlayer(gameboardSize);
   let humanGameboardUI = createUIGameboard(
@@ -22,13 +27,13 @@ export default function createDOMController(gameboardSize) {
 
   let shipsLengths = [1, 1, 2, 2, 3];
   let whosTurn, winner;
-  
+
   function startGame() {
     whosTurn = "human";
-    
+
     humanPlayer.gameboard.reset();
     computerPlayer.gameboard.reset();
-    
+
     humanPlayer.randomizeShipsPlacement(shipsLengths);
     humanGameboardUI.updateGameboard(
       humanPlayer.gameboard.getShipInfo(),
@@ -68,9 +73,8 @@ export default function createDOMController(gameboardSize) {
 
     if (humanPlayer.gameboard.areAllShipsSunk()) {
       winner = whosTurn;
-      console.log("winner: " + winner);
       whosTurn = null;
-      startGame();
+      endGameDialog.appear(winner)
     } else {
       whosTurn = "human";
     }
@@ -99,9 +103,8 @@ export default function createDOMController(gameboardSize) {
 
     if (computerPlayer.gameboard.areAllShipsSunk()) {
       winner = whosTurn;
-      console.log("winner: " + winner);
       whosTurn = null;
-      startGame();
+      endGameDialog.appear(winner)
     } else {
       whosTurn = "computer";
       attackHumanBoard(
