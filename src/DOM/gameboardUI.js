@@ -25,21 +25,23 @@ export default function createUIGameboard(size, id, isVisible) {
         ...shipInfo.ship.calculateCoordinates(shipInfo.x, shipInfo.y),
       );
     });
-    if (isVisible) {
-      for (let shipCoordinate of shipCoordinates) {
-        let square = document.querySelector(
-          `#${id} [data-x='${shipCoordinate.x}'][data-y='${shipCoordinate.y}']`
-        );
-        square.classList.add("ship-square");
-      }
-    }
 
     for (let i = 0; i < size; i++) {
       for (let j = 0; j < size; j++) {
-        let square = document.querySelector(`#${id} [data-x='${i}'][data-y='${j}']`);
+        let square = document.querySelector(
+          `#${id} [data-x='${i}'][data-y='${j}']`,
+        );
+        if (isVisible && isCoordinateInSet({ x: i, y: j }, shipCoordinates)) {
+          square.classList.add("ship-square");
+        } else {
+          square.classList.remove("ship-square");
+        }
+
+        //showing hit ship on opponent's gameboard
         if (!isVisible && isCoordinateInSet({ x: i, y: j }, shipCoordinates) && hitSquaresMap[i][j]) {
           square.classList.add("ship-square");
         }
+
         if (hitSquaresMap[i][j]) {
           square.classList.add("hit-square");
         } else {
@@ -54,7 +56,7 @@ export default function createUIGameboard(size, id, isVisible) {
   }
 
   function clickListener(handler) {
-      gameboardDiv.addEventListener("click", handler)
+    gameboardDiv.addEventListener("click", handler);
   }
 
   return {

@@ -20,7 +20,7 @@ export default function createDOMController(gameboardSize) {
   );
   container.appendChild(computerGameboardUI.createGameboardDiv());
 
-  let shipsLengths = [1, 1, 2, 2, 3, 3, 4];
+  let shipsLengths = [1, 1, 2, 2, 3];
   let whosTurn, winner;
   
   function startGame() {
@@ -28,7 +28,6 @@ export default function createDOMController(gameboardSize) {
     
     humanPlayer.gameboard.reset();
     computerPlayer.gameboard.reset();
-    console.log(humanPlayer.gameboard.getShipInfo())
     
     humanPlayer.randomizeShipsPlacement(shipsLengths);
     humanGameboardUI.updateGameboard(
