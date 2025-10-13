@@ -31,7 +31,7 @@ export default function createDOMController(gameboardSize) {
   let computerGameboardUI = createUIGameboard(
     gameboardSize,
     "computer-gameboard",
-    true,
+    false,
   );
 
   let shipsLengths = [1, 1, 2, 2, 3];
