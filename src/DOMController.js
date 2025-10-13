@@ -8,8 +8,6 @@ export default function createDOMController(gameboardSize) {
   const leftGameboardContainer = document.createElement("div");
 
   const endGameDialog = createEndGameDialog();
-  endGameDialog.clickListener(startGame);
-  container.appendChild(endGameDialog.getDialog());
 
   let humanPlayer = createHumanPlayer(gameboardSize);
   let humanGameboardUI = createUIGameboard(
@@ -17,7 +15,6 @@ export default function createDOMController(gameboardSize) {
     "human-gameboard",
     true,
   );
-  leftGameboardContainer.appendChild(humanGameboardUI.createGameboardDiv());
 
   let moveShipsButton = createMoveShipsButton();
   moveShipsButton.clickListener(() => {
@@ -29,8 +26,6 @@ export default function createDOMController(gameboardSize) {
       gameboardSize,
     );
   });
-  leftGameboardContainer.appendChild(moveShipsButton.getButton());
-  container.appendChild(leftGameboardContainer);
 
   let computerPlayer = createComputerPlayer(gameboardSize);
   let computerGameboardUI = createUIGameboard(
@@ -38,7 +33,6 @@ export default function createDOMController(gameboardSize) {
     "computer-gameboard",
     true,
   );
-  container.appendChild(computerGameboardUI.createGameboardDiv());
 
   let shipsLengths = [1, 1, 2, 2, 3];
   let whosTurn, winner;
@@ -71,8 +65,6 @@ export default function createDOMController(gameboardSize) {
     let hitSquaresMap = gameboard.getHitSquaresMap();
     return !hitSquaresMap[coordinate.x][coordinate.y];
   }
-
-  computerGameboardUI.clickListener(attackComputerBoard);
 
   function attackHumanBoard(attackCoordinate) {
     if (whosTurn !== "computer") return;
@@ -132,6 +124,15 @@ export default function createDOMController(gameboardSize) {
       );
     }
   }
+
+  container.appendChild(endGameDialog.getDialog());
+  leftGameboardContainer.appendChild(humanGameboardUI.createGameboardDiv());
+  leftGameboardContainer.appendChild(moveShipsButton.getButton());
+  container.appendChild(leftGameboardContainer);
+  container.appendChild(computerGameboardUI.createGameboardDiv());
+
+  endGameDialog.clickListener(startGame);
+  computerGameboardUI.clickListener(attackComputerBoard);
 
   startGame();
 }
