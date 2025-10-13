@@ -1,12 +1,14 @@
 import createEndGameDialog from "./DOM/endGameDialog";
 import createUIGameboard from "./DOM/gameboardUI";
+import createMoveShipsButton from "./DOM/moveShipsButton";
 import { createComputerPlayer, createHumanPlayer } from "./gameLogic/player";
 
 export default function createDOMController(gameboardSize) {
   const container = document.querySelector(".container");
+  const leftGameboardContainer = document.createElement("div");
 
   const endGameDialog = createEndGameDialog();
-  endGameDialog.clickListener(startGame)
+  endGameDialog.clickListener(startGame);
   container.appendChild(endGameDialog.getDialog());
 
   let humanPlayer = createHumanPlayer(gameboardSize);
@@ -15,7 +17,20 @@ export default function createDOMController(gameboardSize) {
     "human-gameboard",
     true,
   );
-  container.appendChild(humanGameboardUI.createGameboardDiv());
+  leftGameboardContainer.appendChild(humanGameboardUI.createGameboardDiv());
+
+  let moveShipsButton = createMoveShipsButton();
+  moveShipsButton.clickListener(() => {
+    humanPlayer.gameboard.reset();
+    humanPlayer.randomizeShipsPlacement(shipsLengths);
+    humanGameboardUI.updateGameboard(
+      humanPlayer.gameboard.getShipInfo(),
+      humanPlayer.gameboard.getHitSquaresMap(),
+      gameboardSize,
+    );
+  });
+  leftGameboardContainer.appendChild(moveShipsButton.getButton());
+  container.appendChild(leftGameboardContainer);
 
   let computerPlayer = createComputerPlayer(gameboardSize);
   let computerGameboardUI = createUIGameboard(
@@ -47,6 +62,8 @@ export default function createDOMController(gameboardSize) {
       computerPlayer.gameboard.getHitSquaresMap(),
       gameboardSize,
     );
+
+    moveShipsButton.enable();
   }
 
   function validateAttack(coordinate, gameboard) {
@@ -74,7 +91,7 @@ export default function createDOMController(gameboardSize) {
     if (humanPlayer.gameboard.areAllShipsSunk()) {
       winner = whosTurn;
       whosTurn = null;
-      endGameDialog.appear(winner)
+      endGameDialog.appear(winner);
     } else {
       whosTurn = "human";
     }
@@ -90,6 +107,7 @@ export default function createDOMController(gameboardSize) {
 
     if (!validateAttack(attackCoordinate, computerPlayer.gameboard)) return;
 
+    moveShipsButton.disable();
     computerPlayer.gameboard.retrieveAttack(
       attackCoordinate.x,
       attackCoordinate.y,
@@ -104,7 +122,7 @@ export default function createDOMController(gameboardSize) {
     if (computerPlayer.gameboard.areAllShipsSunk()) {
       winner = whosTurn;
       whosTurn = null;
-      endGameDialog.appear(winner)
+      endGameDialog.appear(winner);
     } else {
       whosTurn = "computer";
       attackHumanBoard(
