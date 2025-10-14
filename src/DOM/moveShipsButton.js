@@ -1,7 +1,8 @@
 export default function createMoveShipsButton() {
   let isEnabled = true;
   const moveShipsButton = document.createElement("button");
-  moveShipsButton.textContent = "Move ships";
+  moveShipsButton.setAttribute("class","move-ships")
+  moveShipsButton.textContent = "Reposition ships";
   function getButton() {
     return moveShipsButton;
   }

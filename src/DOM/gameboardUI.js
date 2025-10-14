@@ -1,6 +1,18 @@
 import { isCoordinateInSet } from "../gameLogic/coordinateCalculator";
 
-export default function createUIGameboard(size, id, isVisible) {
+export default function createUIGameboard(
+  size,
+  id,
+  isVisible,
+  name,
+  isActiveCallback,
+) {
+  let gameboardContainer = document.createElement("div");
+
+  let gameboardName = document.createElement("h2");
+  gameboardName.textContent = name + ":";
+  gameboardContainer.appendChild(gameboardName);
+
   let gameboardDiv = document.createElement("div");
 
   function createGameboardDiv() {
@@ -12,10 +24,22 @@ export default function createUIGameboard(size, id, isVisible) {
         square.setAttribute("data-x", i);
         square.setAttribute("data-y", j);
         square.setAttribute("class", "square");
+
+        square.addEventListener("mouseenter", (event) => {
+          if (!isVisible && isActiveCallback()) {
+            event.target.classList.add("hover-avaliable");
+          }
+        });
+        square.addEventListener("mouseleave", (event) => {
+          event.target.classList.remove("hover-avaliable");
+        });
+
         gameboardDiv.appendChild(square);
       }
     }
-    return gameboardDiv;
+    gameboardContainer.appendChild(gameboardDiv);
+
+    return gameboardContainer;
   }
 
   function updateGameboard(ships, hitSquaresMap, size) {
@@ -38,7 +62,11 @@ export default function createUIGameboard(size, id, isVisible) {
         }
 
         //showing hit ship on opponent's gameboard
-        if (!isVisible && isCoordinateInSet({ x: i, y: j }, shipCoordinates) && hitSquaresMap[i][j]) {
+        if (
+          !isVisible &&
+          isCoordinateInSet({ x: i, y: j }, shipCoordinates) &&
+          hitSquaresMap[i][j]
+        ) {
           square.classList.add("ship-square");
         }
 

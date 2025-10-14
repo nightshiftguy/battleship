@@ -5,8 +5,6 @@ import { createComputerPlayer, createHumanPlayer } from "./gameLogic/player";
 
 export default function createDOMController(gameboardSize) {
   const container = document.querySelector(".container");
-  const leftGameboardContainer = document.createElement("div");
-
   const endGameDialog = createEndGameDialog();
 
   let humanPlayer = createHumanPlayer(gameboardSize);
@@ -14,6 +12,8 @@ export default function createDOMController(gameboardSize) {
     gameboardSize,
     "human-gameboard",
     true,
+    "Your gameboard",
+    ()=> whosTurn==="computer"
   );
 
   let moveShipsButton = createMoveShipsButton();
@@ -32,6 +32,8 @@ export default function createDOMController(gameboardSize) {
     gameboardSize,
     "computer-gameboard",
     false,
+    "Computer's gameboard",
+    ()=> whosTurn==="human"
   );
 
   let shipsLengths = [1, 1, 2, 2, 3];
@@ -126,9 +128,9 @@ export default function createDOMController(gameboardSize) {
   }
 
   container.appendChild(endGameDialog.getDialog());
-  leftGameboardContainer.appendChild(humanGameboardUI.createGameboardDiv());
-  leftGameboardContainer.appendChild(moveShipsButton.getButton());
-  container.appendChild(leftGameboardContainer);
+  const humanGameboardDiv = humanGameboardUI.createGameboardDiv();
+  humanGameboardDiv.appendChild(moveShipsButton.getButton());
+  container.appendChild(humanGameboardDiv);
   container.appendChild(computerGameboardUI.createGameboardDiv());
 
   endGameDialog.clickListener(startGame);
